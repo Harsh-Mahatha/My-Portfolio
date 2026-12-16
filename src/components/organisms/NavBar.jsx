@@ -1,4 +1,5 @@
-import React from 'react';
+import { useState } from 'react';
+import useScrollThreshold from '../../hooks/useScrollThreshold';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -9,7 +10,9 @@ const pageToPath = {
   contact: '/contact',
 };
 
-const NavBar = ({ isMenuOpen, setIsMenuOpen, isScrolled }) => {
+const NavBar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const isScrolled = useScrollThreshold(50);
   const location = useLocation();
   const currentPath = location.pathname;
   const getActive = (page) => {

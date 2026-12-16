@@ -1,8 +1,10 @@
+import { skills } from "../data/skills";
+import { experience } from "../data/experience";
 import React from "react";
-import BackgroundOrbs from "./BackgroundOrbs";
-import CircuitTrailWrapper from "./CircuitTrailWrapper";
+import BackgroundOrbs from "../components/atoms/BackgroundOrbs";
+import CircuitTrailWrapper from "../components/atoms/CircuitTrailWrapper";
 
-const AboutPage = ({ experience, skills }) => (
+const AboutPage = () => (
   <div className="relative min-h-screen pt-24 pb-16 overflow-hidden">
     <BackgroundOrbs />
     <div className="relative z-10 max-w-6xl mx-auto px-4">

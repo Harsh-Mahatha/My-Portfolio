@@ -1,9 +1,10 @@
+import { projects } from "../data/projects";
 import React from 'react';
 import { Link } from 'react-router-dom';
-import TechParticles from './TechParticles';
-import RecentProjectsCarousel from './RecentProjectsCarousel';
+import TechParticles from '../components/atoms/TechParticles';
+import RecentProjectsCarousel from '../components/organisms/RecentProjectsCarousel';
 
-const HomePage = ({ projects }) => (
+const HomePage = () => (
   <div className="min-h-screen pt-20">
     
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">

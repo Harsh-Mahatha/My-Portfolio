@@ -1,11 +1,12 @@
+import { projects } from "../data/projects";
 import React from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
-import BackgroundOrbs from "./BackgroundOrbs";
-import CircuitTrailWrapper from "./CircuitTrailWrapper";
-import { getStatusClass } from "./statusStyles";
+import BackgroundOrbs from "../components/atoms/BackgroundOrbs";
+import CircuitTrailWrapper from "../components/atoms/CircuitTrailWrapper";
+import StatusBadge from "../components/atoms/StatusBadge";
 
-const ProjectDetailPage = ({ projects }) => {
+const ProjectDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const project = projects.find((p) => p.id === id);
@@ -23,7 +24,7 @@ const ProjectDetailPage = ({ projects }) => {
     );
   }
 
-return (
+  return (
     <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white pt-24 pb-16 overflow-hidden">
         <BackgroundOrbs />
         <div className="relative z-10 max-w-3xl mx-auto px-4">
@@ -32,9 +33,7 @@ return (
             </button>
             <h1 className="text-4xl font-bold mb-2">{project.title}</h1>
             <p className="text-blue-400 text-lg mb-4">{project.subtitle}</p>
-            <span className={`px-2 py-1 rounded-full text-xs font-medium mb-4 inline-block ${getStatusClass(project.status)}`}>
-                {project.status}
-            </span>
+            <StatusBadge status={project.status} className="mb-4 inline-block" />
             <p className="text-gray-300 text-base mb-6 leading-relaxed bg-gray-800/30 p-4 rounded-xl border border-gray-700/50 backdrop-blur-sm">{project.overview}</p>
             <CircuitTrailWrapper containerClassName="mb-8" className="bg-gray-800/50">
                 <video src={project.videoUrl} controls className="w-full shadow-lg rounded-xl" />

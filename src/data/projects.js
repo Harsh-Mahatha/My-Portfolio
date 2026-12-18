@@ -33,10 +33,10 @@ export const projects = [
   },
   {
     id: "Nuxt-ecommerce",
-    title: "Ecommerce Website",
+    title: "SaaS Bazaar",
     subtitle: "Nuxt 4 Based Ecommerce Website",
     description:
-      "A E-commerce website built with nuxt 4, typescript and tailwind css with modern design and all the standard features of e-commerce using a mock product API.",
+      "For my traineeship assignment, I built a storefront from product discovery to checkout in Nuxt 4. I implemented the solution independently without AI assistance and earned 84%.",
     overview:
       "A fully functional E-commerce web application built using Nuxt.js 4, TypeScript, and Tailwind CSS, featuring modern UI with dynamic product listings, product detail pages, shopping cart functionality, user authentication, login page, change password module, order history tracking, and a complete checkout flow handled through Nitro Server API integration. The application uses a Mock Product API to simulate real-world E-commerce operations, API handling, and seamless user interactions.",
     keyFeatures: [
@@ -94,8 +94,7 @@ export const projects = [
     subtitle: "React-based Battle Simulator",
     description:
       "Developed a battle simulator web app for the game The Bazaar, enabling players to test strategies and builds. Live application with C# backend logic and cross-functional team collaboration.",
-    overview: `As a player, one thing that always annoyed me was figuring out whether something should go on the or of the core. 😅 I can't be the only one who's spent way too much time doing the math or second-guessing myself. So, I started building a little to help with that!
-  This website is an unofficial fan-made tools designed to assist players of The Bazaar. `,
+    overview: "Playing The Bazaar, I kept second-guessing where to place an item in my build. Bazaar Broker lets players test those decisions in a simulated battle. I helped build this unofficial fan tool with React, Vite and C# APIs.",
     keyFeatures: [
       "Interactive battle simulations",
       "Custom Decks",
@@ -127,7 +126,7 @@ export const projects = [
       "Text to speech integration",
       "Command Parsing and Behaviour control",
       "Memory-based responses",
-      "Multiple escpae strategies",
+      "Multiple escape strategies",
       "Immersive 3D environment",
     ],
     tech: [
@@ -200,5 +199,16 @@ export const projects = [
     videoUrl:
       "https://2daul8qhawhwqdvv.public.blob.vercel-storage.com/CC-pNSL7QGxJcTvdBcsuh0rmm8Jo7a1mk.mp4",
     downloadUrl: "/Downloads/CaptainCliffs.rar",
+  },
+  {
+    id: "erp-system",
+    title: "ERP System",
+    subtitle: "Attendance and leave management",
+    description: "At Admiral India, I built the workflows employees use to record attendance and manage leave.",
+    overview: "I implemented attendance and leave management for an internal ERP in Angular and TypeScript. Reusable components handled the interface and modular services kept the application logic separate. I wrote unit tests using Jasmine and Karma.",
+    keyFeatures: ["Attendance tracking", "Leave management", "Reusable components and modular services", "Unit tests with Jasmine and Karma"],
+    tech: ["Angular", "TypeScript", "Jasmine", "Karma"],
+    date: "January 2026",
+    status: "Completed",
   },
 ];

@@ -65,12 +65,7 @@ export default function usePortfolioMotion(scope) {
     const media = gsap.matchMedia();
     media.add("(min-height: 580px) and (prefers-reduced-motion: no-preference)", () => {
       animateValley(scope.current);
-      scope.current.querySelectorAll(".featured .project-media").forEach(frame => {
-        gsap.fromTo(frame.querySelector("img"), { scale: 1.09, yPercent: 3 }, {
-          scale: 1, yPercent: 0, ease: "none",
-          scrollTrigger: { trigger: frame, start: "top bottom", end: "center center", scrub: true },
-        });
-      });
+
     }, scope);
     return () => media.revert();
   }, { scope });

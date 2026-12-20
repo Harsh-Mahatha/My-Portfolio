@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import Experience from "../components/molecules/Experience";
-import ProjectCard from "../components/molecules/ProjectCard";
 import CareerOpening from "../components/organisms/CareerOpening";
 import { projects } from "../data/projects";
 import usePortfolioMotion from "../hooks/usePortfolioMotion";
@@ -25,10 +24,7 @@ export default function HomePage() {
           </div>
         </section>
         <Experience />
-        <section className="featured">
-          <div className="section-head"><h2>Featured Projects</h2><Link to="/projects">View All →</Link></div>
-          {projects.slice(0, 4).map(project => <ProjectCard project={project} key={project.id} />)}
-        </section>
+        <Link className="projects-cta" to="/projects"><span>View My Projects</span><span aria-hidden="true">↗</span></Link>
         <dl className="stats">
           {[[projects.length + "+", "Projects Completed"], ["2+", "Years Experience"], ["10+", "Technologies"]].map(([value, label]) => (
             <div key={label}><dt>{label}</dt><dd>{value}</dd></div>

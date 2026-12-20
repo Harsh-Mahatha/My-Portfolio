@@ -14,12 +14,10 @@
 .story .date { font-size:14px; font-variant-numeric:tabular-nums }
 .story h2 { font-size:clamp(3rem,min(5vw,7svh),5.6rem); line-height:.97 }
 .cue { display:none }
-.profile { display:grid; grid-template-columns:1.55fr 1fr; align-items:center; gap:8%; padding:clamp(4rem,8vw,8rem) 0 }
+.profile { padding:clamp(4rem,8vw,8rem) 0; max-width:58rem }
 .profile h2 { margin:1rem 0 2rem }
-.profile figure { max-width:25rem; justify-self:end }
+.profile .actions { justify-content:flex-start }
 @media (max-width:700px) {
-  .profile { grid-template-columns:1fr; gap:2rem }
-  .profile figure { justify-self:start }
   .actions .button,.actions .text-link { font-size:clamp(11px,3.4vw,14px) }
 }
 @media (min-height:580px) and (prefers-reduced-motion:no-preference) {
@@ -67,4 +65,3 @@
     .identity p { margin:.7rem auto }
   }
 }
-.post-scroll-actions { padding:3rem 0 0 }

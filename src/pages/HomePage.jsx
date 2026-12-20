@@ -13,21 +13,16 @@ export default function HomePage() {
     <div ref={home}>
       <CareerOpening />
       <div className="wrap">
-        <div className="actions post-scroll-actions">
-          <Link className="button primary" to="/projects">View My Work</Link>
-          <Link className="text-link" to="/contact">Get In Touch</Link>
-          <a className="text-link" href="/Downloads/Harsh Mahatha's Resume.pdf" download>Resume ↓</a>
-        </div>
         <section className="profile">
           <div>
             <p className="meta">Game development to full stack</p>
-            <h2>I started with pixel art and a platformer. Today I lead the team building XLChess.</h2>
-            <Link to="/projects/platformer-2d">Explore Captain Cliffs ↗</Link>
+            <h2>I started with pixel art and a platformer. Today I develop XLChess.</h2>
+            <div className="actions">
+              <Link className="button primary" to="/projects">View My Work</Link>
+              <Link className="text-link" to="/contact">Get In Touch</Link>
+              <a className="text-link" href="/Downloads/Harsh Mahatha's Resume.pdf" download>Resume ↓</a>
+        </div>
           </div>
-          <figure>
-            <img src="/Images/Me.jpg" alt="Harsh Mahatha" width="1080" height="1080" loading="lazy" />
-            <figcaption><span>Harsh Mahatha</span><span>New Delhi, India</span></figcaption>
-          </figure>
         </section>
         <Experience />
         <section className="featured">

@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { chapters } from "../../data/chapters";
 import "./CareerOpening.css";
 

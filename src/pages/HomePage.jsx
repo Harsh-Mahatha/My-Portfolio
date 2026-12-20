@@ -14,9 +14,9 @@ export default function HomePage() {
       <CareerOpening />
       <div className="wrap">
         <div className="actions post-scroll-actions">
-<Link className="button primary" to="/projects">View My Work</Link>
-            <Link className="text-link" to="/contact">Get In Touch</Link>
-            <a className="text-link" href="/Downloads/Harsh Mahatha's Resume.pdf" download>Resume ↓</a>
+          <Link className="button primary" to="/projects">View My Work</Link>
+          <Link className="text-link" to="/contact">Get In Touch</Link>
+          <a className="text-link" href="/Downloads/Harsh Mahatha's Resume.pdf" download>Resume ↓</a>
         </div>
         <section className="profile">
           <div>

@@ -12,7 +12,7 @@ export default function PortfolioLayout() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <NavBar key={location.pathname} />
-    <main id="main" className="wrap"><Outlet /></main>
+    <main id="main" className={location.pathname === "/" ? undefined : "wrap"}><Outlet /></main>
     <Footer />
   </>;
 }

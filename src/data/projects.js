@@ -200,15 +200,4 @@ export const projects = [
       "https://2daul8qhawhwqdvv.public.blob.vercel-storage.com/CC-pNSL7QGxJcTvdBcsuh0rmm8Jo7a1mk.mp4",
     downloadUrl: "/Downloads/CaptainCliffs.rar",
   },
-  {
-    id: "erp-system",
-    title: "ERP System",
-    subtitle: "Attendance and leave management",
-    description: "At Admiral India, I built the workflows employees use to record attendance and manage leave.",
-    overview: "I implemented attendance and leave management for an internal ERP in Angular and TypeScript. Reusable components handled the interface and modular services kept the application logic separate. I wrote unit tests using Jasmine and Karma.",
-    keyFeatures: ["Attendance tracking", "Leave management", "Reusable components and modular services", "Unit tests with Jasmine and Karma"],
-    tech: ["Angular", "TypeScript", "Jasmine", "Karma"],
-    date: "January 2026",
-    status: "Completed",
-  },
 ];

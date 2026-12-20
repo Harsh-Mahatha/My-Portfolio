@@ -23,8 +23,8 @@ button,.button {cursor:pointer}
 button:disabled {cursor:default;opacity:.7}
 .skip {position:fixed;top:-5rem;left:1rem;padding:1rem;background:var(--ink);color:var(--paper);z-index:99}
 .skip:focus {top:1rem}
-.mast,footer,.section-head,.scroll-line,.actions,.brand,.mast nav,figcaption {display:flex;align-items:center}
-.mast,footer,.scroll-line,figcaption,.section-head {justify-content:space-between}
+.mast,footer,.section-head,.actions,.brand,.mast nav,figcaption {display:flex;align-items:center}
+.mast,footer,figcaption,.section-head {justify-content:space-between}
 .mast {position:relative;z-index:5;padding:1.3rem 0;border-bottom:1px solid var(--ink)}
 .brand {gap:.8rem;font-weight:600;text-decoration:none}
 .brand span {background:var(--ink);color:var(--paper);font-size:1.5rem;letter-spacing:-.075em;width:2.65rem;height:2.65rem;display:grid;place-items:center}
@@ -32,39 +32,16 @@ button:disabled {cursor:default;opacity:.7}
 .mast nav a {font-size:.92rem;text-decoration:none}
 .mast nav a.active {color:var(--oxide);text-decoration:underline;text-underline-offset:.55em}
 .menu {display:none}
-.hero {display:grid;grid-template-columns:1.16fr 1fr;gap:6%;align-items:center;padding:clamp(3.5rem,6.3vw,6rem) 0}
-.meta,figcaption,.stack,.scroll-line,.small,dt {font-size:.82rem;color:var(--muted)}
-.meta,figcaption,.scroll-line {letter-spacing:.105em;text-transform:uppercase;font-weight:600;font-size:.72rem}
-.occupation {display:flex;align-items:center;gap:.8rem;color:var(--oxide);margin:0 0 1.4rem}
-.occupation:before {content:"";width:2.4rem;height:2px;background:currentColor}
-.hero h1 {font-size:clamp(4rem,9.3vw,8rem);line-height:.84;letter-spacing:-.055em;transform:translateY(calc(var(--hero-offset,0) * 32px))}
-.hero h1 span {display:block}
-h1 i {color:var(--oxide);font-weight:400}
-.hero-story {font-size:clamp(1.1rem,1.5vw,1.35rem);max-width:35ch;margin:2rem 0 .8rem}
-.stack {letter-spacing:.035em;margin:.5rem 0 1.8rem}
-.stack b {color:var(--oxide);font-weight:normal;margin:0 .3em}
-.actions {gap:.85rem;flex-wrap:wrap}
-.button,button:not(.back) {display:inline-block;font-size:.88rem;font-weight:600;border:1px solid var(--ink);padding:.8rem 1.15rem;text-decoration:none;background:transparent;color:var(--ink)}
+.meta,figcaption,.small,dt {font-size:.84rem;color:var(--muted)}
+.meta,figcaption {font-variant-numeric:tabular-nums}
+.meta {font-weight:600}
+.button,button:not(.back) {display:inline-block;font-size:.9rem;font-weight:600;border:1px solid var(--ink);padding:.82rem 1.2rem;text-decoration:none;background:transparent;color:var(--ink)}
 .button.primary {background:var(--ink);color:var(--paper)}
 .button:hover,.button.primary:hover {background:var(--oxide);border-color:var(--oxide);color:var(--paper)}
-.text-link {font-size:.9rem;font-weight:600}
-.photo {margin:0;width:100%;max-width:29rem;justify-self:end}
-.photo-frame {padding:.5rem;border:1px solid var(--rule);background:var(--stone);overflow:hidden}
-.photo img {display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center;clip-path:inset(0);transform:translateY(calc(var(--hero-offset,0) * -24px))}
-figcaption {padding-top:.65rem;letter-spacing:.07em}
-.scroll-line {border-block:1px solid var(--rule);padding:.98rem 0;gap:1rem}
-.scroll-line a {text-decoration:none;color:var(--oxide)}
-.scene {margin:3rem 0}
-.sticky {display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:7%;padding:3rem 0}
-.origin-media {position:relative}
-.game {width:100%;height:auto}
-.echo {display:none}
+.text-link {font-size:.92rem;font-weight:600}
+figcaption {padding:.65rem 0 0}
 @media (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
-.scene[data-motion="on"] {height:200svh;position:relative}
-.scene[data-motion="on"] .scene-frame {position:absolute;inset:0}
-.scene[data-motion="on"] .sticky {height:100svh;position:sticky;top:0}
-.scene[data-motion="on"] .game {mask-image:linear-gradient(to bottom,transparent var(--inset),black var(--inset),black calc(100% - var(--inset)),transparent calc(100% - var(--inset)));transform:translateY(calc(var(--progress) * -10px)) scale(calc(1.03 - var(--progress) * .03))}
-.scene[data-motion="on"] .echo {display:block;position:absolute;width:20%;bottom:-12%;left:-5%;border:5px solid var(--paper);opacity:clamp(0,calc((var(--progress) - .55) * 3.3),1);transform:translateY(calc(var(--progress) * -24px))}
+  .chapter {position:sticky;top:12vh;align-self:start}
 }
 .spread,.project-row {display:grid;grid-template-columns:1fr 1.5fr;gap:7%;padding:clamp(3rem,6vw,6rem) 0;border-top:1px solid var(--rule)}
 .role,.record {border-top:1px solid var(--rule);padding:2rem 0}
@@ -79,10 +56,10 @@ figcaption {padding-top:.65rem;letter-spacing:.07em}
 .project-row h3 {margin:.3rem 0 .65rem}
 .project-row h3 a {text-decoration:none}
 .project-row .meta {color:var(--oxide)}
-.project-media {background:var(--stone);padding:4%;display:block}
+.project-media {background:var(--stone);display:grid;align-items:center;overflow:hidden;aspect-ratio:16/10;padding:3%}
 .project-media img {width:100%;aspect-ratio:16/10;object-fit:contain}
 .project-row:not(:has(.project-media))>div {grid-column:1/-1}
-.stats {display:flex;justify-content:space-around;gap:1rem;padding:2.5rem 0;border-top:1px solid var(--rule)}
+.stats {display:flex;justify-content:space-between;gap:1rem;padding:2.5rem 0;border-top:1px solid var(--rule)}
 .stats div {display:flex;flex-direction:column-reverse}
 .stats dd {font-size:3.3rem}
 footer {border-top:1px solid var(--ink);gap:1rem;padding:1.8rem 0;color:var(--muted);font-size:.83rem}
@@ -101,29 +78,40 @@ form label {display:block;text-transform:capitalize;margin:1.25rem 0 .5rem}
 input,textarea {display:block;margin-top:.35rem;width:100%;padding:.75rem;border:1px solid var(--rule);background:transparent;color:var(--ink)}
 textarea {resize:vertical}
 form button {margin-top:1rem}
-@media (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
-  .chapter {position:sticky;top:12vh;align-self:start}
-  .hero h1 span,.occupation,.stack {animation:rise .5s both}
-  .stack {animation-delay:.1s}
-  .settled .project-media {animation:rise .55s ease-out}
-}
-@keyframes rise {from {opacity:.3;transform:translateY(12px)} to {opacity:1;transform:none}}
 @media(min-width:701px){button.menu {display:none}}
-@media(max-width:899px){.actions {gap:.65rem}.hero {gap:4%}.button {padding:.7rem .85rem}}
+@media(max-width:899px){.button {padding:.7rem .85rem}}
 @media(max-width:700px){
   .mast {padding:.8rem 0}
   .mast nav {display:none;position:absolute;top:100%;left:0;right:0;border:1px solid var(--rule);background:var(--paper);padding:1rem}
   .mast nav.open {display:flex;flex-direction:column;align-items:stretch}
   .menu {display:block}
-  .hero,.sticky,.spread,.project-row,.record {grid-template-columns:1fr}
-  .hero {padding:3rem 0 1.8rem;gap:2rem}
-  .hero h1 {font-size:clamp(4.6rem,16vw,7.5rem)}
-  .hero-story {margin-top:1.6rem}
-  .photo {justify-self:start;max-width:100%}
-  .scroll-line span {display:none}
-  .scene {margin:1.5rem 0}.sticky {gap:1.5rem;padding:2rem 0}
+  .spread,.project-row,.record {grid-template-columns:1fr}
   .spread,.project-row {gap:1.5rem}
   .record {gap:.6rem}
   .stats {justify-content:space-between}.stats dd {font-size:2.5rem}.stats dt {font-size:.72rem}
   footer {align-items:flex-start;flex-direction:column}
+}
+
+.intro {display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:6%}
+.intro p {max-width:33ch;margin:0}
+.role {display:grid;grid-template-columns:minmax(8rem,.52fr) 1fr;column-gap:1.5rem;align-items:baseline}
+.role .meta {grid-column:1;grid-row:1/span 4;max-width:16ch}
+.role>:not(.meta) {grid-column:2}
+.role .company {margin:.6rem 0}
+.role h3 {line-height:1.06}
+.stats dd {font-size:clamp(3rem,6vw,5.5rem)}
+.project-row strong {display:block;margin:.8rem 0}
+.project-row .small {padding:.9rem 0;border-block:1px solid var(--rule)}
+.project-media img {height:auto;aspect-ratio:auto}
+.section-head a,footer a,.mast nav a {padding-block:.45rem}
+.detail .lead {font-family:var(--serif);font-size:clamp(1.65rem,3.2vw,3rem)}
+@media(max-width:899px) {
+  .role {display:block}
+  .role .meta {max-width:none}
+}
+@media(max-width:700px) {
+  .intro {grid-template-columns:1fr;gap:1rem}
+  .project-row {grid-template-columns:1fr}
+  .stats div {flex:1}
+  .actions .button {padding-inline:.8rem}
 }

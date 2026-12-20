@@ -43,7 +43,7 @@ figcaption {padding:.65rem 0 0}
 @media (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
   .chapter {position:sticky;top:12vh;align-self:start}
 }
-.spread,.project-row {display:grid;grid-template-columns:1fr 1.5fr;gap:7%;padding:clamp(3rem,6vw,6rem) 0;border-top:1px solid var(--rule)}
+.spread {display:grid;grid-template-columns:1fr 1.5fr;gap:7%;padding:clamp(3rem,6vw,6rem) 0;border-top:1px solid var(--rule)}
 .role,.record {border-top:1px solid var(--rule);padding:2rem 0}
 .role:first-child,.record:first-child {border:0;padding-top:0}
 .company,strong {font-weight:600}
@@ -52,13 +52,6 @@ figcaption {padding:.65rem 0 0}
 .record {display:grid;grid-template-columns:8rem 1fr;gap:1rem}
 .record p, .record h3 {margin:0}
 .section-head {border-top:1px solid var(--ink);padding:3rem 0 2rem;gap:1rem}
-.project-row {grid-template-columns:1.4fr 1fr;align-items:center}
-.project-row h3 {margin:.3rem 0 .65rem}
-.project-row h3 a {text-decoration:none}
-.project-row .meta {color:var(--oxide)}
-.project-media {background:var(--stone);display:grid;align-items:center;overflow:hidden;aspect-ratio:16/10;padding:3%}
-.project-media img {width:100%;aspect-ratio:16/10;object-fit:contain}
-.project-row:not(:has(.project-media))>div {grid-column:1/-1}
 .stats {display:flex;justify-content:space-between;gap:1rem;padding:2.5rem 0;border-top:1px solid var(--rule)}
 .stats div {display:flex;flex-direction:column-reverse}
 .stats dd {font-size:3.3rem}
@@ -85,8 +78,8 @@ form button {margin-top:1rem}
   .mast nav {display:none;position:absolute;top:100%;left:0;right:0;border:1px solid var(--rule);background:var(--paper);padding:1rem}
   .mast nav.open {display:flex;flex-direction:column;align-items:stretch}
   .menu {display:block}
-  .spread,.project-row,.record {grid-template-columns:1fr}
-  .spread,.project-row {gap:1.5rem}
+  .spread,.record {grid-template-columns:1fr}
+  .spread {gap:1.5rem}
   .record {gap:.6rem}
   .stats {justify-content:space-between}.stats dd {font-size:2.5rem}.stats dt {font-size:.72rem}
   footer {align-items:flex-start;flex-direction:column}
@@ -100,9 +93,6 @@ form button {margin-top:1rem}
 .role .company {margin:.6rem 0}
 .role h3 {line-height:1.06}
 .stats dd {font-size:clamp(3rem,6vw,5.5rem)}
-.project-row strong {display:block;margin:.8rem 0}
-.project-row .small {padding:.9rem 0;border-block:1px solid var(--rule)}
-.project-media img {height:auto;aspect-ratio:auto}
 .section-head a,footer a,.mast nav a {padding-block:.45rem}
 .detail .lead {font-family:var(--serif);font-size:clamp(1.65rem,3.2vw,3rem)}
 @media(max-width:899px) {
@@ -111,7 +101,6 @@ form button {margin-top:1rem}
 }
 @media(max-width:700px) {
   .intro {grid-template-columns:1fr;gap:1rem}
-  .project-row {grid-template-columns:1fr}
   .stats div {flex:1}
   .actions .button {padding-inline:.8rem}
 }

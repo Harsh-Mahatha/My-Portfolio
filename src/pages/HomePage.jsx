@@ -14,7 +14,7 @@ export default function HomePage() {
         <section className="profile">
           <div>
             <p className="meta">Game development to full stack</p>
-            <h2>I started with pixel art and a platformer. Today I develop XLChess.</h2>
+            <h2>A love of games led me to coding. Along the way, I fell in love with web development. Today, I’m building XLChess.</h2>
             <div className="actions">
               <Link className="button primary" to="/projects">View My Work</Link>
               <Link className="text-link" to="/contact">Get In Touch</Link>

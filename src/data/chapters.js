@@ -7,7 +7,12 @@ export const chapters = [
   {
     date: "January 2025",
     title: "From Unity to the browser.",
-    body: "On Bazaar Broker, the C# logic I knew from Unity had to make sense to a player using a React interface.",
+    body: "My manager asked me to build a web-based tracker for The Bazaar. That’s how I got started on Bazaar Broker.",
+  },
+  {
+    date: "September 2025",
+    title: "Career shift.",
+    body: "Working on Bazaar Broker, I realized I loved building for the web just as much as I loved making games. So when Admiral India offered me an SDE internship, I took it.",
   },
   {
     date: "April 2026",

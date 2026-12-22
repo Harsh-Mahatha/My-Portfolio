@@ -48,14 +48,17 @@ function animateValley(root) {
     .from(".reading-progress", { scaleX: 0, duration: 0.64 }, 0.28);
 
   const [first, ...remaining] = frame.querySelectorAll(".story article");
+  // Divide the fully open card's scroll range evenly between chapters.
+  const interval = (0.89 - 0.31) / (remaining.length + 1);
+  const wipe = interval / 3;
   scene.from(first, { opacity: 0, yPercent: 12, duration: 0.055, ease: "sine.out" }, 0.25);
   remaining.forEach((article, index) => {
-    const start = 0.424 + index * 0.23;
+    const start = 0.31 + (index + 1) * interval - wipe / 2;
     // The two masks meet at the same moving edge, even when the reader pauses.
     scene.to(article.previousElementSibling, {
-      clipPath: "inset(0% 0% 100% 0%)", duration: 0.075, ease: "sine.inOut",
+      clipPath: "inset(0% 0% 100% 0%)", duration: wipe, ease: "sine.inOut",
     }, start).fromTo(article, { clipPath: "inset(100% 0% 0% 0%)" }, {
-      clipPath: "inset(0% 0% 0% 0%)", duration: 0.075, ease: "sine.inOut",
+      clipPath: "inset(0% 0% 0% 0%)", duration: wipe, ease: "sine.inOut",
     }, start);
   });
 }

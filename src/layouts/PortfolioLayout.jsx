@@ -14,7 +14,7 @@ export default function PortfolioLayout() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <NavBar key={location.pathname} />
-    <main id="main" className={location.pathname === "/" ? undefined : "wrap"}><Outlet context={gallery} /></main>
+    <main id="main" className={["/", "/contact"].includes(location.pathname) ? undefined : "wrap"}><Outlet context={gallery} /></main>
     <Footer />
   </>;
 }

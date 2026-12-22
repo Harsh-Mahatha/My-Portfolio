@@ -20,6 +20,10 @@
 @media (max-width:700px) {
   .actions .button,.actions .text-link { font-size:clamp(11px,3.4vw,14px) }
 }
+@media (max-width:440px) {
+  .profile .actions { display:grid; grid-template-columns:1fr 1fr; gap:.35rem .75rem }
+  .profile .actions a { text-align:center; padding:.8rem 0; font-size:.9rem }
+}
 @media (min-height:580px) and (prefers-reduced-motion:no-preference) {
   .valley { height:510svh }
   .landscape {

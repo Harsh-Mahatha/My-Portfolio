@@ -31,13 +31,13 @@ export default function AboutPage() {
       <section className="spread essay">
         <h2>My Story</h2>
         <div>
-          <p>My first complete game began with a simple question. Could I make a jump <img src="/Images/projects/platformer-2d.webp" alt="" /> feel as good as it did in Super Mario? Captain Cliffs gave me a reason to learn pixel art, animate a character and fit a level together one tile at a time.</p>
-          <p>Games eventually led me to the web. On Bazaar Broker <img src="/Images/projects/bazaar-broker.webp" alt="" />, the C# logic I knew from Unity had to make sense to a player using a React interface. At WebReinvent, that same attention went into the details of a storefront <img src="/Images/projects/Nuxt-ecommerce.webp" alt="" />. Today I lead the team behind XLChess, where a player’s next move depends on work that stretches from the database to the board.</p>
+          <p>My first complete game began with a simple question. Could I make a jump feel as good as it did in Super Mario? Captain Cliffs gave me a reason to learn pixel art, animate a character and fit a level together one tile at a time.</p>
+          <p>Games eventually led me to the web. On Bazaar Broker, the C# logic I knew from Unity had to make sense to a player using a React interface. At WebReinvent, that same attention went into the details of a storefront. Today I lead the team behind XLChess, where a player’s next move depends on work that stretches from the database to the board.</p>
         </div>
       </section>
       <div className="journey">
         <TrailSegment />
-        <Experience full />
+        <Experience />
         <section className="spread">
           <h2>Education</h2>
           <div>

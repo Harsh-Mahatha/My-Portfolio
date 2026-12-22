@@ -104,21 +104,3 @@ form button {margin-top:1rem}
   .stats div {flex:1}
   .actions .button {padding-inline:.8rem}
 }
-
-.projects-cta {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1.5rem;
-  padding:clamp(2rem,6vw,5rem) clamp(1.25rem,4vw,3rem);
-  margin-bottom:clamp(3rem,6vw,5rem);
-  background:var(--ink);
-  color:var(--paper);
-  font-family:var(--serif);
-  font-size:clamp(2.6rem,7.5vw,7rem);
-  line-height:1.05;
-  letter-spacing:-.035em;
-  text-decoration:none;
-}
-.projects-cta:hover { background:var(--oxide); color:var(--paper) }
-.projects-cta span:last-child { flex-shrink:0 }

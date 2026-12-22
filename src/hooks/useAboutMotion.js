@@ -22,10 +22,6 @@ export default function useAboutMotion(scope) {
         .fromTo(".pixels", { clipPath: pixelEdge(-9) }, { clipPath: pixelEdge(101), duration: 1 })
         .to(".valley-print img", { yPercent: -9, duration: 1 }, 0);
 
-      for (const image of root.querySelectorAll(".essay img")) {
-        gsap.from(image, { clipPath: "inset(0 49%)", rotation: -8,
-          scrollTrigger: { trigger: image, start: "top 92%", end: "center 66%", scrub: .2 } });
-      }
       const journey = root.querySelector(".journey");
       gsap.fromTo(".trail-segment", { clipPath: "inset(0 0 100% 0)" }, {
         clipPath: "inset(0 0 0% 0)", ease: "none",

@@ -32,13 +32,27 @@ function Scramble({ text }) {
 
 export default function ProjectGallery({ projects, selected, onSelect }) {
   const reduced = useReducedMotion();
+  const previewTap = useRef(null);
   return (
     <section className="gallery" aria-label="Project gallery">
       <div className="gallery-strip" style={{ "--gaps": projects.length - 1 }}>
         {projects.map((project, index) => (
           <Link key={project.id} className="gallery-cover" to={"/projects/" + project.id}
             aria-label={project.title} data-selected={selected.id === project.id}
+            onPointerDown={event => {
+              // Touch can focus the link before click, so remember whether it was collapsed.
+              previewTap.current = event.pointerType === "touch" && selected.id !== project.id
+                ? project.id : null;
+            }}
+            onPointerCancel={() => { previewTap.current = null; }}
             onFocus={() => onSelect(project)}
+            onClick={event => {
+              if (previewTap.current === project.id && event.detail > 0) {
+                event.preventDefault();
+                onSelect(project);
+              }
+              previewTap.current = null;
+            }}
             onPointerMove={event => {
               if (event.pointerType === "mouse" && !event.buttons) {
                 onSelect(project);

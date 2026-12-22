@@ -11,7 +11,7 @@ export const chapters = [
   },
   {
     date: "September 2025",
-    title: "Career shift.",
+    title: "The Career shift.",
     body: "Working on Bazaar Broker, I realized I loved building for the web just as much as I loved making games. So when Admiral India offered me an SDE internship, I took it.",
   },
   {

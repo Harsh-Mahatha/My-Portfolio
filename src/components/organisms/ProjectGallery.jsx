@@ -2,26 +2,8 @@ import { useEffect, useRef } from "react";
 import { motion as Motion } from "framer-motion";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { Link } from "react-router-dom";
-const web = "/Images/projects/web.webp";
-const games = "/Images/projects/games.webp";
 
-const covers = {
-  "online-invoicing": [web, "0% 0%"],
-  "Nuxt-ecommerce": [web, "100% 0%"],
-  Dimension: [web, "0% 100%"],
-  "bazaar-broker": [web, "100% 100%"],
-  "escape-ai": [games, "0% 0%"],
-  "car-racing": [games, "100% 0%"],
-  "platformer-2d": [games, "0% 100%"],
-};
-
-function Painting({ project }) {
-  if (!covers[project.id]) return <img className="painting-crop" src={project.image} alt="" />;
-  const [sheet, position] = covers[project.id];
-  return <span aria-hidden="true" className="painting-crop">
-    <span className="painting-tile" style={{ backgroundImage: `url(${sheet})`, backgroundPosition: position }} />
-  </span>;
-}
+const focalPoints = { "online-invoicing": "34%", "Nuxt-ecommerce": "75%" };
 
 function Scramble({ text }) {
   const output = useRef(null);
@@ -52,7 +34,7 @@ export default function ProjectGallery({ projects, selected, onSelect }) {
   const reduced = useReducedMotion();
   return (
     <section className="gallery" aria-label="Project gallery">
-      <div className="gallery-strip">
+      <div className="gallery-strip" style={{ "--gaps": projects.length - 1 }}>
         {projects.map((project, index) => (
           <Link key={project.id} className="gallery-cover" to={"/projects/" + project.id}
             aria-label={project.title} data-selected={selected.id === project.id}
@@ -63,7 +45,9 @@ export default function ProjectGallery({ projects, selected, onSelect }) {
               }
             }}>
             <span className="plate-number">{String(index + 1).padStart(2, "0")}</span>
-            <Painting project={project} />
+            <span className="painting-crop" style={{ "--focus": focalPoints[project.id] }}>
+              <img src={`/Images/projects/${project.id}.webp`} alt="" />
+            </span>
           </Link>
         ))}
       </div>

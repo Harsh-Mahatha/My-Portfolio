@@ -12,7 +12,7 @@
   display:flex;
   align-items:end;
   gap:5cqw;
-  padding:clamp(2rem,4vw,4.5rem) 0;
+  padding:clamp(1.25rem,3.5svh,2.25rem) 0;
 }
 .archive-heading h1 { font-size:clamp(4rem,9cqw,8rem); line-height:.98 }
 .archive-heading p { max-width:32ch; margin:0; color:var(--muted); font-size:clamp(1rem,1.35vw,1.25rem) }
@@ -52,6 +52,9 @@
 .gallery .text-link { flex:none }
 @media (prefers-reduced-motion:no-preference) {
   .gallery-strip .gallery-cover { transition:flex-grow .38s cubic-bezier(.2,.75,.25,1) }
+}
+@media (min-width:1051px) and (max-width:1600px) {
+  .archive-bird { width:min(18vw,28svh) }
 }
 @media (max-width:1050px) {
   .archive-heading { display:block }

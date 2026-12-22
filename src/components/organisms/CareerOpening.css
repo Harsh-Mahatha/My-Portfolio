@@ -51,17 +51,17 @@
   .story article { grid-area:1/1; clip-path:inset(0% 0% 0% 0%); margin:0; justify-content:space-between; min-height:clamp(280px,42svh,480px) }
   .story article + article { margin:0 }
   .reading-progress { height:2px; background:currentColor; transform-origin:left; margin-top:2.2rem }
+  @media (max-height:700px) {
+    .identity { top:3% }
+    .identity p { margin:.7rem auto }
+  }
   @media (max-aspect-ratio:1/1) {
     .valley { height:430svh }
     #origins { top:118svh }
     .identity { top:12% }
-    .branch { width:46%; right:-11%; margin-top:-5% }
+    .branch { width:46%; right:-11% }
     .landscape .painting { width:max(128%,103svh); height:155svh }
     .cedar { width:137%; height:72% }
     .valley h1 { top:47% }
-  }
-  @media (max-height:700px) {
-    .identity { top:3% }
-    .identity p { margin:.7rem auto }
   }
 }

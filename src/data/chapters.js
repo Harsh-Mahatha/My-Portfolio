@@ -17,6 +17,6 @@ export const chapters = [
   {
     date: "April 2026",
     title: "A storefront from scratch.",
-    body: "For my traineeship assignment, I built a storefront from product discovery to checkout in Nuxt 4.",
+    body: "During my traineeship, I used Nuxt 4 to build the entire shopping experience, from browsing products to checking out. I’m still discovering what I can build on the web.",
   },
 ];

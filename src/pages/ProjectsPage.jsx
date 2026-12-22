@@ -1,30 +1,39 @@
+import { useOutletContext } from "react-router-dom";
+import { motion as Motion, useScroll, useTransform } from "framer-motion";
+import useReducedMotion from "../hooks/useReducedMotion";
 import ProjectCard from "../components/molecules/ProjectCard";
+import ProjectGallery from "../components/organisms/ProjectGallery";
 import { projects } from "../data/projects";
-import React from "react";
-import BackgroundOrbs from "../components/atoms/BackgroundOrbs";
+import "./ProjectsPage.css";
 
-const ProjectsPage = () => {
+function ArchiveCorners() {
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  const bird = useTransform(scrollY, [0, 240], ["0%", "105%"]);
+  const fern = useTransform(scrollY, [0, 360], ["0%", "-105%"]);
   return (
-    <div className="relative min-h-screen pt-24 pb-16 overflow-hidden">
-      <BackgroundOrbs />
-      <div className="relative z-10 max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            My Projects
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            A showcase of my development projects, from modern web applications
-            to AI-powered gaming experiences.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </div>
+    <div className="archive-corners" aria-hidden="true">
+      <Motion.img className="archive-bird" src="/Images/projects/sunbird.webp" alt=""
+        width="680" height="453" style={{ x: reduced ? 0 : bird }} />
+      {!reduced && <Motion.img className="archive-fern" src="/Images/projects/fern.webp" alt=""
+        width="400" height="500" style={{ x: fern }} />}
     </div>
   );
-};
+}
 
-export default ProjectsPage;
+export default function ProjectsPage() {
+  const [selected, setSelected] = useOutletContext();
+  return (
+    <>
+      <ArchiveCorners />
+      <div className="project-archive">
+        <header className="archive-heading">
+          <h1>My Projects</h1>
+          <p>From pixel art and racing games to the software my family uses to send an invoice.</p>
+        </header>
+        <ProjectGallery projects={projects} selected={selected} onSelect={setSelected} />
+        <ProjectCard project={selected} />
+      </div>
+    </>
+  );
+}

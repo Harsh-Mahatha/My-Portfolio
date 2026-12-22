@@ -1,98 +1,62 @@
+import { useRef } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
-import React from "react";
-import { Download, ExternalLink } from "lucide-react";
-import { useParams, useNavigate } from "react-router-dom";
-import BackgroundOrbs from "../components/atoms/BackgroundOrbs";
-import CircuitTrailWrapper from "../components/atoms/CircuitTrailWrapper";
-import StatusBadge from "../components/atoms/StatusBadge";
+import FeatureWalkthrough from "../components/organisms/FeatureWalkthrough";
+import ProjectDemo from "../components/molecules/ProjectDemo";
+import useReducedMotion from "../hooks/useReducedMotion";
+import useProjectMotion from "../hooks/useProjectMotion";
+import "./ProjectDetailPage.css";
 
-const ProjectDetailPage = () => {
+export default function ProjectDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const project = projects.find((p) => p.id === id);
+  const index = projects.findIndex(item => item.id === id);
+  if (index < 0) return <section className="intro"><h1>Project not found</h1><Link to="/projects">Go Back</Link></section>;
+  return <ProjectStory key={id} project={projects[index]} next={projects[(index + 1) % projects.length]} />;
+}
 
-  if (!project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-white">
-        <div>
-          <h2 className="text-2xl font-bold mb-4">Project not found</h2>
-          <button className="px-4 py-2 bg-blue-500 rounded" onClick={() => navigate(-1)}>
-            Go Back
-          </button>
-        </div>
-      </div>
-    );
+function ProjectStory({ project, next }) {
+  const scope = useRef(null);
+  const reduced = useReducedMotion();
+  const navigate = useNavigate();
+  useProjectMotion(scope);
+
+  function back() {
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate("/projects", { viewTransition: !reduced });
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white pt-24 pb-16 overflow-hidden">
-        <BackgroundOrbs />
-        <div className="relative z-10 max-w-3xl mx-auto px-4">
-            <button className="mb-6 text-blue-400 hover:underline" onClick={() => navigate(-1)}>
-                ← Back to Projects
-            </button>
-            <h1 className="text-4xl font-bold mb-2">{project.title}</h1>
-            <p className="text-blue-400 text-lg mb-4">{project.subtitle}</p>
-            <StatusBadge status={project.status} className="mb-4 inline-block" />
-            <p className="text-gray-300 text-base mb-6 leading-relaxed bg-gray-800/30 p-4 rounded-xl border border-gray-700/50 backdrop-blur-sm">{project.overview}</p>
-            <CircuitTrailWrapper containerClassName="mb-8" className="bg-gray-800/50">
-                <video src={project.videoUrl} controls className="w-full shadow-lg rounded-xl" />
-            </CircuitTrailWrapper>
-            <CircuitTrailWrapper containerClassName="mb-8" className="bg-gray-800/30 p-8">
-                <h2 className="text-xl font-semibold mb-2 text-white">Technologies Used</h2>
-                <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                        <span key={tech} className="px-2 py-1 bg-gray-700/50 text-gray-300 rounded text-xs border border-gray-600/50">
-                            {tech}
-                        </span>
-                    ))}
-                </div>
-                {project.keyFeatures && project.keyFeatures.length > 0 && (
-                    <div className="mt-8">
-                        <h2 className="text-xl font-semibold mb-4 text-white">Key Features</h2>
-                        <ul className="list-disc list-inside space-y-3 text-gray-300 marker:text-blue-500">
-                            {project.keyFeatures.map((feature, idx) => (
-                                <li key={idx}>{feature}</li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
-            </CircuitTrailWrapper>
-            <div className="flex gap-4 mb-8 justify-start">
-                {project.liveUrl && (
-                    <a
-                        href={project.liveUrl.startsWith('http') ? project.liveUrl : `https://${project.liveUrl}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded flex items-center gap-2"
-                    >
-                        Live
-                        <ExternalLink size={18} />  
-                    </a>
-                )}
-            </div>
-            {project.status !== "Live" && project.downloadUrl && (
-                <div className="flex mb-2">
-                    {project.id === "escape-ai" ? (
-                        <div className="px-4 py-2 bg-purple-500 text-white rounded flex items-center gap-2 w-full justify-center opacity-60 cursor-not-allowed">
-                            <Download size={16} />
-                            Download Coming soon
-                        </div>
-                    ) : (
-                        <a
-                            href={project.downloadUrl}
-                            download
-                            className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded flex items-center gap-2 w-full justify-center"
-                        >
-                            <Download size={16} />
-                            Download
-                        </a>    
-                    )}
-                </div>
-            )}
+    <article ref={scope} className="detail">
+      <button className="back" onClick={back}>← Back to Projects</button>
+      <div className="demo-track">
+        <div className="demo-stage">
+          <header>
+            <p className="meta">{project.date} · {project.status}</p>
+            <h1>{project.title}</h1>
+            <p className="lead">{project.subtitle}</p>
+            <button className="back demo-jump" onClick={() => {
+              const track = scope.current.querySelector(".demo-track");
+              window.scrollBy({ top: track.getBoundingClientRect().bottom - track.firstElementChild.offsetHeight - 24,
+                behavior: reduced ? "instant" : "smooth" });
+            }}>View demo ↓</button>
+          </header>
+          <div className="demo-window">
+            <img className="case-cover" src={`/Images/projects/${project.id}.webp`} alt=""
+              style={{ viewTransitionName: `cover-${project.id}` }} />
+            {project.videoUrl && <ProjectDemo project={project} />}
+          </div>
         </div>
-    </div>
-);
-};
-
-export default ProjectDetailPage;
+      </div>
+      <p className="overview">{project.overview}</p>
+      <div className="spread"><h2>Technologies Used</h2><p>{project.tech.join(" / ")}</p></div>
+      <FeatureWalkthrough project={project} />
+      {project.liveUrl && <a className="button" href={project.liveUrl.startsWith("http") ? project.liveUrl : "https://" + project.liveUrl} target="_blank" rel="noreferrer">Live ↗</a>}
+      {project.downloadUrl === "#" ? <button disabled>Download Coming soon</button> : project.downloadUrl && <a className="button" href={project.downloadUrl} download>Download ↓</a>}
+      <Link replace className="next-project" to={"/projects/" + next.id} viewTransition={!reduced}>
+        <div><span className="meta">Next project ↗</span><h2>{next.title}</h2></div>
+        <img src={`/Images/projects/${next.id}.webp`} alt="" loading="lazy"
+          style={{ viewTransitionName: `cover-${next.id}` }} />
+      </Link>
+    </article>
+  );
+}

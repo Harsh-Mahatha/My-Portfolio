@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const successMessage = "Message sent successfully!";
+
 export default function useContactForm() {
   const [form, setForm] = useState({
     name: "",
@@ -28,6 +30,7 @@ export default function useContactForm() {
     setLoading(true);
     try {
       const webhookUrl = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
+      if (!webhookUrl) throw new Error("Contact endpoint unavailable");
       const content = `**New Portfolio Contact Form Submission**\n\n**Name:** ${form.name}\n**Email:** ${form.email}\n**Subject:** ${form.subject}\n**Message:** ${form.message}`;
       const res = await fetch(webhookUrl, {
         method: "POST",
@@ -35,7 +38,7 @@ export default function useContactForm() {
         body: JSON.stringify({ content }),
       });
       if (res.ok) {
-        setStatus("Message sent successfully!");
+        setStatus(successMessage);
         setForm({ name: "", email: "", subject: "", message: "" });
       } else {
         setStatus("Failed to send message.");
@@ -46,5 +49,5 @@ export default function useContactForm() {
     setLoading(false);
   };
 
-  return { form, loading, status, handleChange, handleSubmit };
+  return { form, loading, status, sent: status === successMessage, handleChange, handleSubmit };
 }

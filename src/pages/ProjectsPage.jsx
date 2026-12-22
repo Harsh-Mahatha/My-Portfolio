@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { motion as Motion, useScroll, useTransform } from "framer-motion";
 import useReducedMotion from "../hooks/useReducedMotion";
 import ProjectCard from "../components/molecules/ProjectCard";
@@ -22,7 +22,7 @@ function ArchiveCorners() {
 }
 
 export default function ProjectsPage() {
-  const [selected, setSelected] = useState(projects[0]);
+  const [selected, setSelected] = useOutletContext();
   return (
     <>
       <ArchiveCorners />

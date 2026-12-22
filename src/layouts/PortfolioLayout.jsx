@@ -1,9 +1,11 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
+import { projects } from "../data/projects";
 import Footer from "../components/organisms/Footer";
 import NavBar from "../components/organisms/NavBar";
 
 export default function PortfolioLayout() {
+  const gallery = useState(projects[0]);
   const location = useLocation();
   const navigation = useNavigationType();
   useLayoutEffect(() => {
@@ -12,7 +14,7 @@ export default function PortfolioLayout() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <NavBar key={location.pathname} />
-    <main id="main" className={location.pathname === "/" ? undefined : "wrap"}><Outlet /></main>
+    <main id="main" className={location.pathname === "/" ? undefined : "wrap"}><Outlet context={gallery} /></main>
     <Footer />
   </>;
 }

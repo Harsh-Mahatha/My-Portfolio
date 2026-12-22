@@ -1,0 +1,70 @@
+article.detail { padding:clamp(1.5rem,4svh,3rem) 0 0 }
+.detail .back { margin-bottom:1.25rem }
+.demo-stage h1 { font-size:clamp(3.25rem,min(7.4vw,12svh),7rem); text-wrap:balance }
+.demo-stage .meta { margin:0 0 1rem }
+.demo-stage .lead { max-width:26ch; text-wrap:balance }
+.demo-jump { display:none }
+.case-cover { display:none }
+.detail .demo-window video { margin:0 }
+.overview { font-size:clamp(1.13rem,1.65vw,1.42rem); max-width:62ch; margin:clamp(3rem,7vw,6rem) auto }
+.detail .spread { align-items:center }
+.detail .spread p { font-size:1.15rem }
+.walkthrough { border-block:1px solid var(--rule); padding:3rem 0; margin-bottom:2rem }
+.walkthrough h2 { margin-bottom:2rem }
+.feature-scene + .feature-scene { margin-top:3rem }
+.feature-scene img { width:100%; background:var(--stone); aspect-ratio:16/9 }
+.feature-scene h3 { margin-bottom:1rem }
+.next-project {
+  position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between;
+  gap:5%; min-height:18rem; margin:4rem 0 2rem; padding:4% 6% 9%; background:var(--stone);
+  overflow:hidden; text-decoration:none;
+}
+.next-project div { overflow:hidden; padding-bottom:1rem }
+.next-project h2 { margin-top:1rem; max-width:16ch }
+.next-project img { width:26%; box-shadow:0 0 0 4px var(--paper); flex:none; aspect-ratio:4/5 }
+.next-project::after {
+  content:""; position:absolute; inset:auto 0 0; height:38%;
+  background:url(/Images/valley/valley.webp) center 15% / cover;
+  clip-path:polygon(0 18%,10% 32%,19% 28%,34% 65%,41% 50%,53% 63%,68% 48%,74% 52%,89% 23%,100% 8%,100% 100%,0 100%);
+}
+@media (max-width:700px) {
+  .next-project { padding-bottom:24% }
+  .next-project img { width:32% }
+  .next-project h2 { font-size:clamp(1.75rem,8vw,3rem) }
+}
+@media (prefers-reduced-motion:no-preference) and (min-height:580px) {
+  .demo-track { height:calc(var(--stage) + 80svh); --stage:min(74svh,56vw) }
+  .demo-stage { position:sticky; top:clamp(24px,(100svh - var(--stage)) / 2,115px); height:var(--stage); display:flex; align-items:center }
+  .demo-stage header { position:relative; width:52% }
+  .demo-stage .demo-jump { display:inline-block; margin:0; font-weight:600 }
+  .demo-window { position:absolute; inset:0; pointer-events:none; display:grid; place-items:center }
+  .case-cover { display:block; position:absolute; right:3%; height:100%; width:auto; max-width:44%; object-fit:cover }
+  .detail .demo-window video { position:relative; height:auto; max-height:100%; width:100%; object-fit:contain; visibility:hidden; pointer-events:auto; z-index:1; background:var(--ink) }
+}
+@media (prefers-reduced-motion:no-preference) and (min-height:580px) and (max-width:899px) {
+  .demo-track { --stage:max(64svh,26rem); height:calc(var(--stage) + 50svh) }
+  .demo-stage { align-items:flex-start; text-align:center }
+  .demo-stage header { width:100% }
+  .demo-stage .lead { font-size:1.4rem; margin:.65rem auto }
+  .demo-stage .meta { margin-bottom:.55rem }
+  .demo-stage h1 { font-size:clamp(2rem,min(11vw,7svh),4rem) }
+  .demo-window { inset:51% 0 0; display:flex; align-items:center; justify-content:center }
+  .case-cover { right:auto; max-width:95%; height:100% }
+  .detail .demo-window video { width:min(100%,61svh) }
+}
+@media (min-width:900px) and (min-height:580px) and (prefers-reduced-motion:no-preference) {
+  .feature-scenes { display:grid; grid-template-columns:58% 1fr; gap:0 6% }
+  .feature-scene { display:contents }
+  .feature-scene img { position:sticky; top:24svh; grid-area:1 / 1 / 4 / 2; align-self:start }
+  .feature-scene div { grid-column:2; min-height:52svh; padding-block:5svh }
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-group(*) { animation-duration:.55s; animation-timing-function:cubic-bezier(.22,.7,.25,1) }
+  ::view-transition-old(root) { animation:exit-gallery .32s both }
+  ::view-transition-new(root) { animation:enter-project .4s .14s both }
+}
+@keyframes exit-gallery { to { opacity:0; transform:translateY(2rem) } }
+@keyframes enter-project { from { opacity:0; transform:translateY(1.5rem) } }
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none }
+}

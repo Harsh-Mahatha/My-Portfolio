@@ -37,7 +37,7 @@ export default function ProjectGallery({ projects, selected, onSelect }) {
     <section className="gallery" aria-label="Project gallery">
       <div className="gallery-strip" style={{ "--gaps": projects.length - 1 }}>
         {projects.map((project, index) => (
-          <Link key={project.id} className="gallery-cover" to={"/projects/" + project.id}
+          <Link viewTransition={!reduced} key={project.id} className="gallery-cover" to={"/projects/" + project.id}
             aria-label={project.title} data-selected={selected.id === project.id}
             onPointerDown={event => {
               // Touch can focus the link before click, so remember whether it was collapsed.
@@ -59,7 +59,10 @@ export default function ProjectGallery({ projects, selected, onSelect }) {
               }
             }}>
             <span className="plate-number">{String(index + 1).padStart(2, "0")}</span>
-            <span className="painting-crop" style={{ "--focus": focalPoints[project.id] }}>
+            <span className="painting-crop" style={{
+              viewTransitionName: selected.id === project.id ? `cover-${project.id}` : "none",
+              "--focus": focalPoints[project.id],
+            }}>
               <img src={`/Images/projects/${project.id}.webp`} alt="" />
             </span>
           </Link>
@@ -72,7 +75,7 @@ export default function ProjectGallery({ projects, selected, onSelect }) {
           <Scramble text={selected.title.toUpperCase()} />
         </div>
         <p>{selected.subtitle}</p>
-        <Link className="text-link" to={"/projects/" + selected.id} aria-label={"View " + selected.title}>
+        <Link viewTransition={!reduced} className="text-link" to={"/projects/" + selected.id} aria-label={"View " + selected.title}>
           View Project ↗
         </Link>
       </div>

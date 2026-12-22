@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Sprig, TrailSegment } from "../components/atoms/Botanical";
 import Experience from "../components/molecules/Experience";
+import StoryJournal from "../components/organisms/StoryJournal";
 import { skills } from "../data/skills";
 import useAboutMotion from "../hooks/useAboutMotion";
 import "./AboutPage.css";
@@ -28,14 +29,7 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
-      <section className="spread essay">
-        <h2>My Story</h2>
-        <div>
-          <p>A love of games led me to coding. My first complete game, Captain Cliffs, began with a simple question. Could I make a jump feel as good as it did in Super Mario? I learned pixel art, animated a character and built a world one tile at a time.</p>
-          <p>In January 2025, my manager asked me to build a web-based tracker for The Bazaar. Working on Bazaar Broker, I discovered that I loved building for the web just as much as I loved making games.</p>
-          <p>My professional web development journey began at Admiral India in September 2025, when I joined as an SDE intern. I went on to a frontend traineeship at WebReinvent, where I built a Nuxt 4 storefront covering the entire shopping experience, from browsing products to checking out. Today, I’m building XLChess, bringing that same curiosity to everything from the database to the chessboard.</p>
-        </div>
-      </section>
+      <StoryJournal />
       <div className="journey">
         <TrailSegment />
         <Experience />

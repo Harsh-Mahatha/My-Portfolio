@@ -1,7 +1,7 @@
 export const experience = [
   {
-    company: "The Brown Academy (NZ)", position: "Full Stack Developer", duration: "June 2026 – Present",
-    description: "I returned to the academy to lead six developers on XLChess. A player can work through a lesson, try a puzzle and see their progress carry over to the next session. Behind that experience sit React, Express, PostgreSQL and the Stockfish chess engine.",
+    company: "XLChess", position: "Full Stack Developer", duration: "June 2026 – Present",
+    description: "I lead six developers on XLChess. A player can work through a lesson, try a puzzle and see their progress carry over to the next session. Behind that experience sit React, Express, PostgreSQL and the Stockfish chess engine.",
     achievements: ["Led three full-time developers and three interns", "Delivered 10+ feature areas, including assessments and career modules, on a platform with 1,000+ custom puzzles and 60+ lessons", "Merged 100+ pull requests, managed database migrations and coordinated daily releases", "Pitched the alpha to chess creators including the Botez Sisters and PowerPlay Chess"],
   },
   {

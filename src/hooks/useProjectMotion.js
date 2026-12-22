@@ -16,7 +16,6 @@ export default function useProjectMotion(scope) {
     }, ({ conditions }) => {
       const root = scope.current;
       const track = root.querySelector(".demo-track");
-      const video = root.querySelector("video");
       const inset = () => parseFloat(getComputedStyle(track.firstElementChild).top);
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -31,11 +30,10 @@ export default function useProjectMotion(scope) {
         { clipPath: "inset(0% 100% 0% 0%)", xPercent: -5, autoAlpha: 0, duration: .38, ease: "power1.in" }, .09)
         .fromTo(".case-cover", { clipPath: "inset(0% 0%)" },
           { clipPath: "inset(50% 50%)", duration: .42, ease: "power2.inOut" }, .1)
-        .fromTo(video, { clipPath: windowMask, scale: .84, visibility: "hidden" },
-          { clipPath: open, scale: 1, visibility: "visible", duration: 1, ease: "power1.inOut" }, 0);
-      if (conditions.mobile) {
-        timeline.to(video, { yPercent: -12, duration: .8, ease: "power1.inOut" }, .2);
-      }
+        .fromTo(".demo-player", { clipPath: windowMask, scale: .84, visibility: "hidden" },
+          { clipPath: open, scale: 1, visibility: "visible", duration: 1, ease: "power1.inOut" }, 0)
+        .from(".demo-divider span", { scaleX: 0, duration: .28, ease: "power2.out" }, .72)
+        .from(".demo-divider .sprig", { scale: 0, rotation: -50, transformOrigin: "center", duration: .24 }, .69);
       gsap.from(".next-project h2", { yPercent: 105, ease: "none",
         scrollTrigger: { trigger: ".next-project", start: "top bottom", end: "clamp(center 81%)", scrub: .2 } });
       gsap.from(".next-project img", { scale: .8, rotation: 6,

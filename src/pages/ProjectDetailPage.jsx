@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
 import FeatureWalkthrough from "../components/organisms/FeatureWalkthrough";
+import ProjectDemo from "../components/molecules/ProjectDemo";
 import useReducedMotion from "../hooks/useReducedMotion";
 import useProjectMotion from "../hooks/useProjectMotion";
 import "./ProjectDetailPage.css";
@@ -42,8 +43,7 @@ function ProjectStory({ project, next }) {
           <div className="demo-window">
             <img className="case-cover" src={`/Images/projects/${project.id}.webp`} alt=""
               style={{ viewTransitionName: `cover-${project.id}` }} />
-            {project.videoUrl && <video id="demo" src={project.videoUrl} poster={project.image}
-              controls playsInline preload="none" aria-label={project.title + " demonstration"} />}
+            {project.videoUrl && <ProjectDemo project={project} />}
           </div>
         </div>
       </div>

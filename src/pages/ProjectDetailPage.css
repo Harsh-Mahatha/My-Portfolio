@@ -5,7 +5,23 @@ article.detail { padding:clamp(1.5rem,4svh,3rem) 0 0 }
 .demo-stage .lead { max-width:26ch; text-wrap:balance }
 .demo-jump { display:none }
 .case-cover { display:none }
-.detail .demo-window video { margin:0 }
+.demo-player { --ornament:clamp(3rem,7svh,5rem); width:100% }
+.demo-divider { display:flex; align-items:center; height:var(--ornament); gap:1rem; padding-bottom:.75rem }
+.demo-divider span { flex:1; height:1px; background:var(--rule); transform-origin:right }
+.demo-divider span:last-child { transform-origin:left }
+.demo-divider .sprig { height:100%; width:auto }
+.demo-screen { position:relative }
+.detail .demo-screen video { display:block; margin:0; background:var(--ink) }
+.demo-screen .demo-play {
+  position:absolute; z-index:1; left:50%; top:50%; translate:-50% -50%;
+  display:flex; align-items:center; gap:.7em; white-space:nowrap;
+  padding:.85em 1.4em; border:1px solid var(--paper); border-radius:4em;
+  font-size:clamp(1rem,1.6vw,1.35rem); color:var(--paper); background:var(--ink);
+  box-shadow:0 3px 15px #0004;
+}
+.demo-play svg { width:1.1em }
+.demo-screen .demo-play:is(:hover,:focus-visible) { color:var(--ink); background:var(--paper) }
+.demo-screen .demo-play:focus-visible { outline:3px solid var(--oxide); outline-offset:3px }
 .overview { font-size:clamp(1.13rem,1.65vw,1.42rem); max-width:62ch; margin:clamp(3rem,7vw,6rem) auto }
 .detail .spread { align-items:center }
 .detail .spread p { font-size:1.15rem }
@@ -39,7 +55,10 @@ article.detail { padding:clamp(1.5rem,4svh,3rem) 0 0 }
   .demo-stage .demo-jump { display:inline-block; margin:0; font-weight:600 }
   .demo-window { position:absolute; inset:0; pointer-events:none; display:grid; place-items:center }
   .case-cover { display:block; position:absolute; right:3%; height:100%; width:auto; max-width:44%; object-fit:cover }
-  .detail .demo-window video { position:relative; height:auto; max-height:100%; width:100%; object-fit:contain; visibility:hidden; pointer-events:auto; z-index:1; background:var(--ink) }
+  .demo-player {
+    position:relative; visibility:hidden; pointer-events:auto;
+    width:min(100%, (var(--stage) - var(--ornament)) * 16 / 9);
+  }
 }
 @media (prefers-reduced-motion:no-preference) and (min-height:580px) and (max-width:899px) {
   .demo-track { --stage:max(64svh,26rem); height:calc(var(--stage) + 50svh) }
@@ -50,7 +69,7 @@ article.detail { padding:clamp(1.5rem,4svh,3rem) 0 0 }
   .demo-stage h1 { font-size:clamp(2rem,min(11vw,7svh),4rem) }
   .demo-window { inset:51% 0 0; display:flex; align-items:center; justify-content:center }
   .case-cover { right:auto; max-width:95%; height:100% }
-  .detail .demo-window video { width:min(100%,61svh) }
+  .demo-player { --ornament:3rem; width:min(100%, (var(--stage) * .56 - var(--ornament)) * 16 / 9); bottom:14% }
 }
 @media (min-width:900px) and (min-height:580px) and (prefers-reduced-motion:no-preference) {
   .feature-scenes { display:grid; grid-template-columns:58% 1fr; gap:0 6% }

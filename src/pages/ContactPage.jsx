@@ -3,6 +3,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ContactForm from "../components/organisms/ContactForm";
+import { holdForPreloader } from "../preloader";
 import "./ContactPage.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -12,11 +13,12 @@ export default function ContactPage() {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion:no-preference)", () => {
-      gsap.from(".intro h1", { clipPath: "inset(0 0 100% 0)", y: 14, duration: .65, ease: "power3.out" });
+      const entrance = gsap.from(".intro h1", { clipPath: "inset(0 0 100% 0)", y: 14, duration: .65, ease: "power3.out" });
       const landscape = scope.current.querySelector(".sunset");
       const scrollTrigger = { trigger: landscape, start: "top bottom", end: "clamp(bottom bottom)", scrub: .25 };
       gsap.from(".dusk", { yPercent: -10, ease: "none", scrollTrigger });
       gsap.from(".wildflowers", { yPercent: 68, ease: "none", scrollTrigger });
+      return holdForPreloader(entrance);
     }, scope);
     return () => media.revert();
   }, { scope });

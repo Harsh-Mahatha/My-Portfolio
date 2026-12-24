@@ -8,11 +8,110 @@
     <meta name="description" content="Harsh Mahatha is a full stack developer in New Delhi. Explore his path from Unity games to leading development of XLChess." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <link id="webfonts" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet" media="print" onload="this.media='all'" onerror="this.remove()" />
     <title>Harsh Mahatha | Full Stack Developer</title>
+    <!-- Keep the first frame independent of the application bundle and web fonts. -->
+    <style>
+      html:has(#root[inert]) { overflow: hidden; scrollbar-gutter: stable }
+      #preloader {
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center;
+        justify-items: center; background: #f4f0e7; color: #26332c; touch-action: none;
+        font: italic 16px/1.2 Georgia, serif; letter-spacing: .02em;
+      }
+      #preloader svg { width: clamp(152px, 19vmin, 188px); overflow: visible; margin-bottom: 18px }
+      #preloader.leaving { pointer-events: none }
+      @media (prefers-reduced-motion: no-preference) {
+        #preloader span { animation: breathe 1s 1.7s ease-in-out infinite alternate }
+        #preloader .stem { stroke-dasharray: 1; animation: trace .95s cubic-bezier(.39,.1,.41,1) both }
+        #preloader use { animation: unfold .58s cubic-bezier(.22,.72,.31,1) var(--delay) both }
+        #preloader.leaving { animation: reveal-page .45s ease-out both }
+        #preloader.leaving span { animation: reveal-page .14s ease-out both }
+        #preloader.leaving svg { animation: expand-mark .45s ease-out both }
+      }
+      @keyframes trace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+      @keyframes unfold { from { transform: rotate(-18deg) scale(.01); opacity: 0 } 25% { opacity: 1 } }
+      @keyframes breathe { to { opacity: .59 } }
+      @keyframes reveal-page { to { opacity: 0 } }
+      @keyframes expand-mark { to { transform: scale(1.16) } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="preloader" role="status">
+      <svg aria-hidden="true" viewBox="0 0 208 182">
+        <defs>
+          <g id="sprig-leaf">
+            <path d="M0 1C-12-14-4-23 6-37C4-23 16-14 0 1"/>
+            <path fill="#26332c" opacity=".23" d="M0 1Q3-26 6-37C4-23 16-14 0 1"/>
+            <path fill="none" stroke="#efe2ab" stroke-width=".75" d="M0 0Q2-22 5-32M1-8L-5-18M2-14L8-20M3-20L0-25"/>
+          </g>
+          <g id="sprig-berry">
+            <circle r="4.6"/>
+            <circle cx="-1.3" cy="-1.5" r="1" fill="#ffcb79"/>
+          </g>
+        </defs>
+        <g fill="currentColor">
+          <path d="M25 154v-2c6 0 7-1 7-5V74q0-4-7-4v-2q9-2 14-6h2v37
+            c6-5 11-8 17-8q14 0 14 16v40q0 5 7 5v2H56v-2q7 0 7-5v-39
+            q0-11-9-11c-7 0-13 8-13 16v34q0 5 8 5v2Z"/>
+          <path d="M72 101v-2q8-1 14-7h2v8q9-9 18-9q10 0 13 10q10-10 19-10
+            q14 0 14 16v40q0 5 7 5v2h-23v-2q7 0 7-5v-39q0-11-9-11
+            c-7 0-13 7-13 16v34q0 5 7 5v2h-24v-2q8 0 8-5v-39q0-11-9-11
+            c-8 0-14 7-14 16v34q0 5 7 5v2H73v-2q7 0 7-5v-40q0-6-8-6Z"/>
+          <circle cx="168" cy="148" r="6.3"/>
+        </g>
+        <g fill="none" stroke="#495a39" stroke-width="1.55" stroke-linecap="round">
+          <path class="stem" pathLength="1" d="M168 148C181 112 171 74 117 56"/>
+          <path class="stem" style="animation-delay:560ms;animation-duration:480ms" pathLength="1"
+            d="M158 81Q163 68 183 61M173 65L177 54M167 70L186 72"/>
+        </g>
+        <g transform="translate(171 137) rotate(62) scale(.84)"><use href="#sprig-leaf" fill="#63744f" style="--delay:220ms"/></g>
+        <g transform="translate(173 116) rotate(-38) scale(.8)"><use href="#sprig-leaf" fill="#43583e" style="--delay:375ms"/></g>
+        <g transform="translate(172 110) rotate(51)"><use href="#sprig-leaf" fill="#839056" style="--delay:445ms"/></g>
+        <g transform="translate(165 90) rotate(-78) scale(.85)"><use href="#sprig-leaf" fill="#63744f" style="--delay:540ms"/></g>
+        <g transform="translate(158 81) rotate(-7) scale(.8)"><use href="#sprig-leaf" fill="#43583e" style="--delay:610ms"/></g>
+        <g transform="translate(138 65) rotate(-102) scale(.76)"><use href="#sprig-leaf" fill="#839056" style="--delay:715ms"/></g>
+        <g transform="translate(132 62) rotate(-24) scale(.87)"><use href="#sprig-leaf" fill="#63744f" style="--delay:776ms"/></g>
+        <g transform="translate(117 56) rotate(-69) scale(.66)"><use href="#sprig-leaf" fill="#43583e" style="--delay:850ms"/></g>
+        <g transform="translate(176 52)"><use href="#sprig-berry" fill="#c85429" style="--delay:975ms"/></g>
+        <g transform="translate(186 60)"><use href="#sprig-berry" fill="#a94727" style="--delay:1083ms"/></g>
+        <g transform="translate(188 72)"><use href="#sprig-berry" fill="#de7435" style="--delay:1191ms"/></g>
+      </svg>
+      <span>Loading</span>
+      <noscript>Please enable JavaScript to view this portfolio.</noscript>
+    </div>
+    <div id="root" inert></div>
+    <script>
+      {
+        const loader = document.getElementById("preloader");
+        const minimum = new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 2000)));
+        const ready = new Promise(resolve => loader.addEventListener("ready", resolve, { once: true }));
+        const deadline = new Promise(resolve => setTimeout(resolve, 12000));
+        Promise.all([minimum, Promise.race([ready, deadline])]).then(async () => {
+          const root = document.getElementById("root");
+          root.inert = false;
+          if (!root.firstElementChild) {
+            loader.innerHTML = '<a href="">Couldn’t load the portfolio. Try again</a>';
+            await ready;
+          }
+          loader.classList.add("leaving");
+          loader.dispatchEvent(new Event("reveal"));
+          await Promise.allSettled(loader.getAnimations().map(animation => animation.finished));
+          loader.remove();
+        });
+
+        if (location.pathname === "/") {
+          for (const name of ["valley", "ridge", "bough", "flowers"]) {
+            const hint = document.createElement("link");
+            hint.rel = "preload";
+            hint.as = "image";
+            hint.href = "/Images/valley/" + name + ".webp";
+            hint.fetchPriority = name === "valley" ? "high" : name === "flowers" ? "low" : "auto";
+            document.head.append(hint);
+          }
+        }
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

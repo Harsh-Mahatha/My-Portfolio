@@ -1,6 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { holdForPreloader } from "../preloader";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -11,9 +12,16 @@ function animateValley(root) {
   const height = () => frame.clientHeight;
   const pan = () => -Math.max(0, painting.offsetWidth - frame.clientWidth) * 0.45;
 
-  gsap.from([".occupation", ".identity p", "#identity"], {
-    y: 22, opacity: 0, duration: 0.68, stagger: 0.08, ease: "power3.out",
-  });
+  // Establish every starting frame before pausing. On phones the name shares
+  // the loader's baseline, so let the label clear before the name rises.
+  gsap.set([".occupation", ".identity p"], { y: 22, opacity: 0 });
+  gsap.set("#identity", { yPercent: -50, y: 22, opacity: 0 });
+  const entrance = gsap.timeline({
+    defaults: { y: 0, opacity: 1, duration: 0.68, ease: "power3.out" },
+  })
+    .to(".occupation", {}, 0)
+    .to(".identity p", {}, 0.08)
+    .to("#identity", {}, 0.28);
 
   // One normalized second maps to the entire sticky travel. Native scroll drives the playhead.
   const scene = gsap.timeline({
@@ -61,15 +69,14 @@ function animateValley(root) {
       clipPath: "inset(0% 0% 0% 0%)", duration: wipe, ease: "sine.inOut",
     }, start);
   });
+  return holdForPreloader(entrance);
 }
 
 export default function usePortfolioMotion(scope) {
   useGSAP(() => {
     const media = gsap.matchMedia();
-    media.add("(min-height: 580px) and (prefers-reduced-motion: no-preference)", () => {
-      animateValley(scope.current);
-
-    }, scope);
+    media.add("(min-height: 580px) and (prefers-reduced-motion: no-preference)",
+      () => animateValley(scope.current), scope);
     return () => media.revert();
   }, { scope });
 }

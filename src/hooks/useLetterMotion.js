@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { holdForPreloader } from "../preloader";
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin, ScrollTrigger);
 
@@ -18,6 +19,7 @@ export default function useLetterMotion(scope, sent) {
       const perch = () => bird.classList.remove("flying");
       const timeline = gsap.timeline();
       active.current = timeline;
+      let release;
 
       if (!sent && !entered.current) {
         timeline.set(".envelope", { autoAlpha: 1, scale: 2.2 })
@@ -30,6 +32,8 @@ export default function useLetterMotion(scope, sent) {
         if (root.getBoundingClientRect().top > window.innerHeight) {
           timeline.pause();
           ScrollTrigger.create({ trigger: root, start: "top 95%", once: true, onEnter: () => timeline.play() });
+        } else {
+          release = holdForPreloader(timeline);
         }
       } else if (sent) {
         // The shared pickup point is also the letter's transform origin.
@@ -59,6 +63,7 @@ export default function useLetterMotion(scope, sent) {
           .to(".courier", { opacity: 1, duration: .25 }, "-=.18");
       }
       return () => {
+        release?.();
         perch();
         active.current = null;
       };

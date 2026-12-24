@@ -13,7 +13,10 @@ export default function CareerOpening() {
         <img className="painting sky" src="/Images/valley/valley.webp" alt="" fetchPriority="high" />
         <h1 id="identity"><span>Harsh Mahatha</span></h1>
         <img className="painting peaks" src="/Images/valley/valley.webp" alt="" />
-        <img className="cedar" src="/Images/valley/ridge.webp" alt="" />
+        <div className="cedar" aria-hidden="true">
+          <img className="ridge-left" src="/Images/valley/ridge.webp" alt="" />
+          <img className="ridge-right" src="/Images/valley/ridge.webp" alt="" />
+        </div>
         <img className="branch" src="/Images/valley/bough.webp" alt="" />
         <img className="flowers" src="/Images/valley/flowers.webp" alt="" fetchPriority="low" />
         <div className="story">

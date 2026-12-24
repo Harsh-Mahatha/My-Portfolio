@@ -16,12 +16,21 @@ function animateValley(root) {
   // the loader's baseline, so let the label clear before the name rises.
   gsap.set([".occupation", ".identity p"], { y: 22, opacity: 0 });
   gsap.set("#identity", { yPercent: -50, y: 22, opacity: 0 });
-  const entrance = gsap.timeline({
-    defaults: { y: 0, opacity: 1, duration: 0.68, ease: "power3.out" },
-  })
-    .to(".occupation", {}, 0)
-    .to(".identity p", {}, 0.08)
-    .to("#identity", {}, 0.28);
+  // Both tree lines share one painting. Split it only for the entrance, then
+  // leave a single image inside the scrolling parallax layer.
+  gsap.set(".ridge-left", { clipPath: "inset(0 50% 0 0)", xPercent: -30 });
+  gsap.set(".ridge-right", { display: "block", xPercent: 18 });
+  gsap.set(".branch", { x: frame.clientWidth * 0.36 });
+  const rise = { y: 0, opacity: 1, duration: 0.68, ease: "power3.out" };
+  const slide = { duration: 1.04, ease: "power2.out" };
+  const entrance = gsap.timeline()
+    .to(".occupation", rise, 0)
+    .to(".identity p", rise, 0.08)
+    .to("#identity", rise, 0.28)
+    .to([".ridge-left", ".ridge-right"], { ...slide, xPercent: 0 }, 0.08)
+    .to(".branch", { ...slide, x: 0 }, 0.08)
+    .set(".ridge-left", { clearProps: "clipPath,transform" })
+    .set(".ridge-right", { clearProps: "display,transform" });
 
   // One normalized second maps to the entire sticky travel. Native scroll drives the playhead.
   const scene = gsap.timeline({

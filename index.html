@@ -84,7 +84,7 @@
     <script>
       {
         const loader = document.getElementById("preloader");
-        const minimum = new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 2000)));
+        const minimum = new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 1750)));
         const ready = new Promise(resolve => loader.addEventListener("ready", resolve, { once: true }));
         const deadline = new Promise(resolve => setTimeout(resolve, 12000));
         Promise.all([minimum, Promise.race([ready, deadline])]).then(async () => {

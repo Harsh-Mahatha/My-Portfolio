@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { seoPages, seoSchema } from "../src/seo.js";
 
-const origin = "https://harshcreates.in";
+const origin = "https://www.harshcreates.in";
 const dist = new URL("../dist/", import.meta.url);
 const distPath = fileURLToPath(dist);
 const template = await readFile(new URL("index.html", dist), "utf8");

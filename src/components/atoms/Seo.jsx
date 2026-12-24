@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { findSeoPage, seoSchema } from "../../seo";
 
-const origin = "https://harshcreates.in";
+const origin = "https://www.harshcreates.in";
 
 function setMeta(attribute, key, content) {
   let node = document.head.querySelector(`meta[${attribute}="${key}"]`);

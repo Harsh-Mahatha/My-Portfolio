@@ -31,6 +31,6 @@ Copy the variable names from `.env.example` into the ignored `.env` file.
 Use `vercel dev` to run the frontend and API together. Plain `npm run dev`
 runs Vite only and does not serve the serverless function.
 
-The form uses Google's compact checkbox to fit the postcard on phones.
+The form uses Google's horizontal checkbox and scales it down to fit narrow postcards.
 After every API submission, the token is cleared and the checkbox resets.
 Only a confirmed successful API response starts the delivery animation.

@@ -20,15 +20,23 @@ export default function Recaptcha({ onToken, resetKey }) {
   const container = useRef(null);
   const widget = useRef(null);
   const [error, setError] = useState(false);
+  const [scale, setScale] = useState(1);
   const sitekey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      setScale(Math.min(1, entry.contentRect.width / 304));
+    });
+    observer.observe(container.current);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     let active = true;
     const host = document.createElement("div");
-    container.current.append(host);
+    container.current.querySelector(".captcha-widget").append(host);
     if (sitekey) loadRecaptcha().then(api => {
       if (!active) return;
       widget.current = api.render(host, {
-        sitekey, size: "compact",
+        sitekey, size: "normal", theme: "light",
         callback: token => { if (active) { setError(false); onToken(token); } },
         "expired-callback": () => { if (active) onToken(""); },
         "error-callback": () => { if (active) { onToken(""); setError(true); } },
@@ -40,7 +48,9 @@ export default function Recaptcha({ onToken, resetKey }) {
     if (widget.current !== null) window.grecaptcha?.reset(widget.current);
   }, [resetKey]);
   return <div className="contact-captcha">
-    <div ref={container} />
+    <div ref={container} className="captcha-space" style={{ height: 78 * scale }}>
+      <div className="captcha-widget" style={{ transform: `scale(${scale})` }} />
+    </div>
     {(!sitekey || error) && <p role="alert">Verification is unavailable. Please reload or contact me by email.</p>}
   </div>;
 }

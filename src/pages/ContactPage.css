@@ -36,7 +36,10 @@
 .entry::after { content:""; position:absolute; bottom:0; width:100%; height:2px; background:var(--ink); transform:scaleX(0); transform-origin:left }
 .entry:focus-within::after { transform:scaleX(1) }
 .stationery button { margin-top:1.75rem }
-.contact-captcha { margin-top:1.5rem; min-height:144px }
+.contact-captcha { margin-top:1.25rem }
+.captcha-space { width:100% }
+.captcha-widget { width:304px; transform-origin:top left }
+.contact-captcha + button { margin-top:1.25rem }
 .contact-captcha p { font-size:.9rem }
 .stationery button span { display:inline-block; margin-left:.7rem }
 .delivery-status { min-height:3.25rem; margin:0; max-width:none; text-align:center; font-weight:600; padding:.8rem }

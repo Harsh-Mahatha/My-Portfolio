@@ -11,6 +11,8 @@ export default function useContactForm() {
   });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaReset, setCaptchaReset] = useState(0);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -23,19 +25,21 @@ export default function useContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus(null);
+    if (loading) return;
     if (!validateEmail(form.email)) {
       setStatus("Please enter a valid email address.");
       return;
     }
+    if (!captchaToken) {
+      setStatus("Please complete reCAPTCHA.");
+      return;
+    }
     setLoading(true);
     try {
-      const webhookUrl = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
-      if (!webhookUrl) throw new Error("Contact endpoint unavailable");
-      const content = `**New Portfolio Contact Form Submission**\n\n**Name:** ${form.name}\n**Email:** ${form.email}\n**Subject:** ${form.subject}\n**Message:** ${form.message}`;
-      const res = await fetch(webhookUrl, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ ...form, captchaToken }),
       });
       if (res.ok) {
         setStatus(successMessage);
@@ -46,8 +50,11 @@ export default function useContactForm() {
     } catch {
       setStatus("Failed to send message.");
     }
+    setCaptchaToken("");
+    setCaptchaReset(value => value + 1);
     setLoading(false);
   };
 
-  return { form, loading, status, sent: status === successMessage, handleChange, handleSubmit };
+  return { form, loading, status, sent: status === successMessage, handleChange, handleSubmit,
+    captchaReset, setCaptchaToken };
 }

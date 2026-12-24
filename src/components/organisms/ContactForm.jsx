@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import Postage from "../atoms/Postage";
+import Recaptcha from "../atoms/Recaptcha";
 import useContactForm from "../../hooks/useContactForm";
 import useLetterMotion from "../../hooks/useLetterMotion";
 
 export default function ContactForm() {
   const scope = useRef(null);
-  const { form, loading, status, sent, handleChange, handleSubmit } = useContactForm();
+  const { form, loading, status, sent, handleChange, handleSubmit, captchaReset, setCaptchaToken } = useContactForm();
   const finish = useLetterMotion(scope, sent);
 
   return (
@@ -19,13 +20,15 @@ export default function ContactForm() {
               <div key={name} className="entry">
                 <label htmlFor={name}>{name[0].toUpperCase() + name.slice(1)}</label>
                 {name === "message" ?
-                  <textarea id={name} name={name} rows="4" value={form[name]} onChange={handleChange} required /> :
+                  <textarea id={name} name={name} rows="4" maxLength={4000} value={form[name]} onChange={handleChange} required /> :
                   <input id={name} name={name} autoComplete={name === "subject" ? "off" : name}
                     spellCheck={name === "email" ? false : undefined} type={name === "email" ? "email" : "text"}
+                    maxLength={{ name: 100, email: 254, subject: 200 }[name]}
                     value={form[name]} onChange={handleChange} required />}
               </div>
             ))}
           </div>
+          <Recaptcha onToken={setCaptchaToken} resetKey={captchaReset} />
           <button className="button primary" disabled={loading}>
             {loading ? "Sending..." : "Send Message"} <span aria-hidden="true">↗</span>
           </button>

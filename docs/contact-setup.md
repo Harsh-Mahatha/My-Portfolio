@@ -28,8 +28,11 @@ bundles may still contain the old URL.
 ## Local development
 
 Copy the variable names from `.env.example` into the ignored `.env` file.
-Use `vercel dev` to run the frontend and API together. Plain `npm run dev`
-runs Vite only and does not serve the serverless function.
+Run `npm run dev` to serve the frontend and `/api/contact` locally. The
+development server uses the same handler as Vercel and reads the private keys
+from the ignored `.env` file. Restart it after editing `.env`. Add `localhost`
+to the reCAPTCHA allowed domains. Google may also require `127.0.0.1` if
+you open the site by IP address.
 
 The form uses Google's horizontal checkbox and scales it down to fit narrow postcards.
 After every API submission, the token is cleared and the checkbox resets.

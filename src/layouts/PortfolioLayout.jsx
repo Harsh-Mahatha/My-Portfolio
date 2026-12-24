@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { projects } from "../data/projects";
 import Footer from "../components/organisms/Footer";
 import NavBar from "../components/organisms/NavBar";
+import Seo from "../components/atoms/Seo";
 import { prepareFirstPage } from "../preloader";
 
 function PageContent({ gallery }) {
@@ -18,6 +19,7 @@ export default function PortfolioLayout() {
     if (navigation !== "POP") window.scrollTo(0, 0);
   }, [location.key, navigation]);
   return <>
+    <Seo />
     <a className="skip" href="#main">Skip to content</a>
     <NavBar key={location.pathname} />
     <main id="main" className={["/", "/contact"].includes(location.pathname) ? undefined : "wrap"}>
